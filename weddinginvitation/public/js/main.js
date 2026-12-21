@@ -9,7 +9,6 @@ import { createInvitationBanner } from './components/InvitationBanner.js';
 import { createPhotoGallery } from './components/PhotoGallery.js';
 import { createLightboxModal } from './components/LightboxModal.js';
 import { createClosingSection } from './components/ClosingSection.js';
-import { createSectionNav } from './components/SectionNav.js';
 import { createAudioController } from './components/AudioController.js';
 import { observeRevealOnce, revealImmediately } from './utils/revealObserver.js';
 
@@ -30,10 +29,8 @@ function initWeddingInvitation() {
   syncScrollLock();
 
   const audioController = createAudioController();
-  const sectionNav = createSectionNav();
 
-  let lightbox = null;
-  lightbox = createLightboxModal({
+  const lightbox = createLightboxModal({
     onOpenChange: (openState) => {
       isLightboxOpen = openState;
       syncScrollLock();
@@ -56,8 +53,6 @@ function initWeddingInvitation() {
       isEnvelopeOpened = true;
       postEnvelopeContent.inert = false;
       syncScrollLock();
-      audioController.show();
-      sectionNav.show();
     },
   });
 
@@ -84,13 +79,7 @@ function initWeddingInvitation() {
   );
 
   main.append(hero.section, postEnvelopeContent);
-
-  root.append(
-    main,
-    audioController.element,
-    sectionNav.element,
-    lightbox.element
-  );
+  root.append(main, lightbox.element);
 
   // Set up one-time reveal animations for Pages 2–4, Banner, Gallery, and Closing
   observeRevealOnce([

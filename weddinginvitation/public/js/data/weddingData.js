@@ -83,12 +83,3 @@ export const GALLERY_PHOTOS = [
   { id: 27, src: './assets/27.jpg', width: 2048, height: 1365, alt: 'Couple tossing sparkling water toward each other inside the illuminated pool.' },
   { id: 28, src: './assets/28.jpg', width: 2048, height: 1365, alt: 'Overhead night portrait of the couple dancing hand-in-hand in the pool.' },
 ];
-
-export const NAV_SECTIONS = [
-  { id: 'page-1', label: '1', ariaLabel: 'Go to Invitation Card 1' },
-  { id: 'page-2', label: '2', ariaLabel: 'Go to Invitation Page 2' },
-  { id: 'page-3', label: '3', ariaLabel: 'Go to Invitation Page 3' },
-  { id: 'page-4', label: '4', ariaLabel: 'Go to Invitation Page 4' },
-  { id: 'gallery', label: 'Gallery', ariaLabel: 'Go to Wedding Photo Gallery' },
-  { id: 'closing', label: 'Closing', ariaLabel: 'Go to Closing Section' },
-];

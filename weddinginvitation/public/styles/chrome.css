@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Closing Section, Floating Section Nav & Persistent Audio Controls
+   Closing Section
    ========================================================================== */
 
 .closing-section {
   position: relative;
-  padding: clamp(3.5rem, 8vw, 6rem) 1.15rem clamp(6.5rem, 12vw, 8rem);
+  padding: clamp(3.5rem, 8vw, 6rem) 1.15rem clamp(3.75rem, 8vw, 6rem);
   border-top: 1px solid rgba(119, 141, 182, 0.22);
   background:
     radial-gradient(circle at 18% 82%, rgba(205, 219, 230, 0.44) 0%, transparent 48%),
     radial-gradient(circle at 84% 18%, rgba(221, 231, 241, 0.5) 0%, transparent 44%),
     linear-gradient(180deg, rgba(243, 247, 251, 0.92) 0%, rgba(236, 242, 248, 0.96) 100%);
-  scroll-margin-top: clamp(3.4rem, 7vw, 3.85rem);
+  scroll-margin-top: 1.5rem;
 }
 
 .closing-card {
@@ -119,181 +119,4 @@
   background-color: rgba(205, 219, 230, 0.42);
   border-color: var(--color-navy-deep);
   transform: translateY(-1px);
-}
-
-/* ==========================================================================
-   Floating Section Navigation Pill (Visible After Envelope Opens)
-   ========================================================================== */
-
-.section-nav[hidden] {
-  display: none;
-}
-
-.section-nav {
-  position: fixed;
-  left: 50%;
-  bottom: max(0.85rem, env(safe-area-inset-bottom));
-  transform: translate(-50%, 14px);
-  z-index: var(--z-chrome);
-  max-width: calc(100vw - 1.25rem);
-  padding: 0.3rem;
-  border-radius: var(--radius-pill);
-  background: rgba(246, 248, 251, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(119, 141, 182, 0.34);
-  box-shadow: var(--shadow-chrome);
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity 450ms var(--ease-editorial),
-    transform 450ms var(--ease-editorial);
-}
-
-.section-nav.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
-}
-
-.section-nav__list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.125rem;
-}
-
-.section-nav__btn {
-  min-width: 30px;
-  min-height: 36px;
-  padding: 0.38rem 0.62rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-slate-ink);
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  transition: background-color 180ms ease, color 180ms ease;
-}
-
-.section-nav__btn:hover {
-  background-color: rgba(205, 219, 230, 0.45);
-  color: var(--color-navy-deep);
-}
-
-.section-nav__btn.is-active {
-  background-color: var(--color-navy-deep);
-  color: #f8fafc;
-}
-
-@media (min-width: 480px) {
-  .section-nav__list {
-    gap: 0.25rem;
-  }
-
-  .section-nav__btn {
-    min-width: 36px;
-    min-height: 38px;
-    padding: 0.45rem 0.85rem;
-    font-size: 0.72rem;
-  }
-}
-
-/* ==========================================================================
-   Persistent Background Audio Control Pill (Top Right)
-   ========================================================================== */
-
-.audio-controls[hidden] {
-  display: none;
-}
-
-.audio-controls {
-  position: fixed;
-  top: max(0.6rem, env(safe-area-inset-top));
-  right: max(0.6rem, env(safe-area-inset-right));
-  z-index: var(--z-chrome);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.14rem;
-  padding: 0.2rem 0.26rem;
-  border-radius: var(--radius-pill);
-  background: rgba(246, 248, 251, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(119, 141, 182, 0.34);
-  box-shadow: var(--shadow-chrome);
-  opacity: 0;
-  transform: translateY(-8px);
-  pointer-events: none;
-  transition:
-    opacity 450ms var(--ease-editorial),
-    transform 450ms var(--ease-editorial);
-}
-
-.audio-controls.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-.audio-controls__label {
-  display: none;
-  padding-inline: 0.55rem 0.35rem;
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  color: var(--color-slate-ink);
-  white-space: nowrap;
-}
-
-.audio-controls__btn {
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--color-navy-deep);
-  display: grid;
-  place-items: center;
-  transition: background-color 180ms ease, color 180ms ease, opacity 180ms ease;
-}
-
-.audio-controls__btn:hover:not(:disabled) {
-  background-color: rgba(205, 219, 230, 0.55);
-}
-
-.audio-controls__btn[aria-pressed="true"] {
-  background-color: rgba(205, 219, 230, 0.68);
-}
-
-.audio-controls__btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.audio-controls__status {
-  padding-inline: 0.45rem;
-  font-family: var(--font-sans);
-  font-size: 0.66rem;
-  color: var(--color-slate-muted);
-}
-
-@media (min-width: 640px) {
-  .audio-controls__label {
-    display: inline-block;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section-nav,
-  .audio-controls {
-    transition: opacity 200ms ease;
-  }
 }

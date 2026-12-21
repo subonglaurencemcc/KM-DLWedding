@@ -1,29 +1,35 @@
 /* ==========================================================================
    Invitation Pages (1-hero, 2, 3, 4) & Invitation Message Banner
-   Zero cropping, natural aspect ratios, generous editorial breathing room.
+   Mobile: Pages take full viewport width with generous page-break gaps,
+   banner expands to ~75% device viewheight.
+   Desktop (>= 768px): Preserves framed stationery column proportions.
    ========================================================================== */
 
 .invitation-sequence {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(2rem, 5.5vw, 4rem);
-  padding: clamp(1rem, 3vw, 2rem) 1rem clamp(3.5rem, 7vw, 5.5rem);
+  gap: clamp(2.25rem, 7.5vw, 3.5rem);
+  padding: clamp(2rem, 6.5vw, 3rem) 0 clamp(2.75rem, 7.5vw, 4rem);
 }
 
 .invitation-page {
   width: 100%;
   display: flex;
   justify-content: center;
-  scroll-margin-top: clamp(3.4rem, 7vw, 3.85rem);
+  scroll-margin-top: 1.5rem;
 }
 
 .invitation-card {
-  width: min(92vw, var(--card-max-width));
-  border-radius: var(--radius-card);
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
   background-color: var(--color-paper-base);
-  border: var(--border-dusty);
-  box-shadow: var(--shadow-card);
+  border-top: 1px solid rgba(119, 141, 182, 0.24);
+  border-bottom: 1px solid rgba(119, 141, 182, 0.24);
+  box-shadow:
+    0 12px 30px -14px rgba(31, 52, 82, 0.16),
+    0 -4px 14px -10px rgba(31, 52, 82, 0.08);
   overflow: hidden;
 }
 
@@ -34,13 +40,17 @@
 }
 
 /* ==========================================================================
-   Invitation Message Banner
+   Invitation Message Banner (~75svh on mobile)
    ========================================================================== */
 
 .invitation-banner {
   position: relative;
   width: 100%;
-  padding: clamp(4.25rem, 9vw, 7rem) 1.25rem;
+  min-height: 75svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(4.25rem, 10svh, 6.5rem) 1.5rem;
   border-top: 1px solid rgba(119, 141, 182, 0.22);
   border-bottom: 1px solid rgba(119, 141, 182, 0.22);
   background:
@@ -57,7 +67,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(1.1rem, 2.8vw, 1.75rem);
+  gap: clamp(1.35rem, 3.2vw, 2rem);
 }
 
 .flourish-divider {
@@ -71,8 +81,8 @@
   margin: 0;
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: clamp(1.55rem, 4.5vw, 2.6rem);
-  line-height: 1.38;
+  font-size: clamp(1.65rem, 5.2vw, 2.6rem);
+  line-height: 1.42;
   letter-spacing: 0.01em;
   color: var(--color-navy-deep);
   text-wrap: balance;
@@ -106,5 +116,18 @@
 @media (min-width: 768px) {
   .invitation-sequence {
     gap: clamp(3rem, 5vw, 4.5rem);
+    padding: clamp(1.5rem, 3.5vw, 2.5rem) 1rem clamp(3.5rem, 7vw, 5.5rem);
+  }
+
+  .invitation-card {
+    width: min(92vw, var(--card-max-width));
+    border-radius: var(--radius-card);
+    border: var(--border-dusty);
+    box-shadow: var(--shadow-card);
+  }
+
+  .invitation-banner {
+    min-height: clamp(360px, 52svh, 520px);
+    padding: clamp(4.25rem, 8vw, 6.5rem) 1.5rem;
   }
 }
