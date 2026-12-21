@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Invitation Pages (1-hero, 2, 3, 4) & Invitation Message Banner
+   Zero cropping, natural aspect ratios, generous editorial breathing room.
+   ========================================================================== */
+
+.invitation-sequence {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(2rem, 5.5vw, 4rem);
+  padding: clamp(1rem, 3vw, 2rem) 1rem clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.invitation-page {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  scroll-margin-top: clamp(3.4rem, 7vw, 3.85rem);
+}
+
+.invitation-card {
+  width: min(92vw, var(--card-max-width));
+  border-radius: var(--radius-card);
+  background-color: var(--color-paper-base);
+  border: var(--border-dusty);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.invitation-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ==========================================================================
+   Invitation Message Banner
+   ========================================================================== */
+
+.invitation-banner {
+  position: relative;
+  width: 100%;
+  padding: clamp(4.25rem, 9vw, 7rem) 1.25rem;
+  border-top: 1px solid rgba(119, 141, 182, 0.22);
+  border-bottom: 1px solid rgba(119, 141, 182, 0.22);
+  background:
+    radial-gradient(circle at 12% 24%, rgba(205, 219, 230, 0.48) 0%, transparent 48%),
+    radial-gradient(circle at 88% 76%, rgba(205, 219, 230, 0.46) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(238, 243, 247, 0.88) 0%, rgba(246, 248, 251, 0.96) 50%, rgba(238, 243, 247, 0.9) 100%);
+  overflow: hidden;
+}
+
+.invitation-banner__inner {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1.1rem, 2.8vw, 1.75rem);
+}
+
+.flourish-divider {
+  width: min(210px, 56vw);
+  height: auto;
+  color: var(--color-navy-ink);
+  opacity: 0.72;
+}
+
+.invitation-banner__quote {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 4.5vw, 2.6rem);
+  line-height: 1.38;
+  letter-spacing: 0.01em;
+  color: var(--color-navy-deep);
+  text-wrap: balance;
+}
+
+.invitation-banner__forever {
+  position: relative;
+  display: inline-block;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.12em;
+  color: var(--color-navy-deep);
+  padding-inline: 0.08em;
+}
+
+.invitation-banner__forever::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 8%;
+  bottom: 0.06em;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    rgba(119, 141, 182, 0.1) 0%,
+    rgba(193, 151, 70, 0.65) 50%,
+    rgba(119, 141, 182, 0.1) 100%
+  );
+}
+
+@media (min-width: 768px) {
+  .invitation-sequence {
+    gap: clamp(3rem, 5vw, 4.5rem);
+  }
+}
